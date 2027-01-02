@@ -212,7 +212,7 @@
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-500 animate-pulse"></span>
           <h2 class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-white">
-            Risultati 16ª Giornata Serie A — Clicca per guardare gli Highlights
+            17ª Giornata Serie A — Risultati e partite in programma
           </h2>
         </div>
         <span class="text-xs font-semibold text-fuchsia-300">17ª al via 2 gen</span>
@@ -439,7 +439,7 @@
   </div>
 
   <script>
-    const MATCHES = [
+    const ARCHIVE_MATCHES = [
       { id: 'frosinone-lazio', home: 'Frosinone', away: 'Lazio', score: '2-6', date: '18 Dic', channel: 'Serie A', ytId: 'rjvbgT0TY0Q', desc: 'Goleada biancoceleste allo Stirpe nella 16ª giornata di Serie A Enilive 2026/27.' },
       { id: 'lecce-inter', home: 'Lecce', away: 'Inter', score: '1-5', date: '18 Dic', channel: 'Sky Sport', ytId: 'cqzMe0OvcUc', desc: 'Cinque gol dell\'Inter al Via del Mare sul campo del Lecce.' },
       { id: 'sassuolo-parma', home: 'Sassuolo', away: 'Parma', score: '4-1', date: '19 Dic', channel: 'Serie A', ytId: 'AziFPpt0tFY', desc: 'Ribaltone del Sassuolo nel derby emiliano contro il Parma.' },
@@ -450,6 +450,19 @@
       { id: 'venezia-monza', home: 'Venezia', away: 'Monza', score: '1-2', date: '20 Dic', channel: 'Serie A', ytId: 'bZmZWjVamgE', desc: 'Colpo del Monza sul campo del Venezia nella 16ª giornata.' },
       { id: 'genoa-udinese', home: 'Genoa', away: 'Udinese', score: '0-2', date: '20 Dic', channel: 'Serie A', ytId: '_-HIzigaNIg', desc: 'Vittoria esterna dell\'Udinese a Marassi contro il Genoa.' },
       { id: 'atalanta-napoli', home: 'Atalanta', away: 'Napoli', score: '2-2', date: '20 Dic', channel: 'Serie A', ytId: 'DDCdCuphkI4', desc: 'Pareggio 2-2 tra Atalanta e Napoli nel posticipo.' }
+    ];
+
+    const MATCHES = [
+      { id: 'cagliari-genoa', home: 'Cagliari', away: 'Genoa', score: '2-1', status: 'Finale', date: '2 Gen', channel: 'Serie A', ytId: 'PwmVecpQEpg', desc: 'Vittoria del Cagliari 2-1 sul Genoa all\'Unipol Domus nella 17ª giornata.' },
+      { id: 'torino-venezia', home: 'Torino', away: 'Venezia', score: '', status: '15:00', date: 'Sab 2 Gen', channel: 'Serie A', ytId: 'PwmVecpQEpg', desc: 'Torino - Venezia: 17ª giornata di Serie A.' },
+      { id: 'fiorentina-lazio', home: 'Fiorentina', away: 'Lazio', score: '', status: '15:00', date: 'Sab 2 Gen', channel: 'Serie A', ytId: 'rjvbgT0TY0Q', desc: 'Fiorentina - Lazio: 17ª giornata di Serie A.' },
+      { id: 'roma-frosinone', home: 'Roma', away: 'Frosinone', score: '', status: '18:00', date: 'Sab 2 Gen', channel: 'Serie A', ytId: '3KJrN1qdGzY', desc: 'Roma - Frosinone: 17ª giornata di Serie A.' },
+      { id: 'monza-milan', home: 'Monza', away: 'Milan', score: '', status: '20:45', date: 'Sab 2 Gen', channel: 'Serie A', ytId: '_PB4Dn1l_1E', desc: 'Monza - Milan: 17ª giornata di Serie A.' },
+      { id: 'inter-sassuolo', home: 'Inter', away: 'Sassuolo', score: '', status: '12:30', date: 'Dom 3 Gen', channel: 'Serie A', ytId: 'cqzMe0OvcUc', desc: 'Inter - Sassuolo: 17ª giornata di Serie A.' },
+      { id: 'como-lecce', home: 'Como', away: 'Lecce', score: '', status: '15:00', date: 'Dom 3 Gen', channel: 'Serie A', ytId: '_PB4Dn1l_1E', desc: 'Como - Lecce: 17ª giornata di Serie A.' },
+      { id: 'udinese-atalanta', home: 'Udinese', away: 'Atalanta', score: '', status: '15:00', date: 'Dom 3 Gen', channel: 'Serie A', ytId: '_-HIzigaNIg', desc: 'Udinese - Atalanta: 17ª giornata di Serie A.' },
+      { id: 'parma-napoli', home: 'Parma', away: 'Napoli', score: '', status: '18:00', date: 'Dom 3 Gen', channel: 'Serie A', ytId: 'AziFPpt0tFY', desc: 'Parma - Napoli: 17ª giornata di Serie A.' },
+      { id: 'bologna-juventus', home: 'Bologna', away: 'Juventus', score: '', status: '20:45', date: 'Dom 3 Gen', channel: 'Serie A', ytId: 'tijLrDK2arQ', desc: 'Bologna - Juventus: 17ª giornata di Serie A.' }
     ];
 
     const TEAMS = [
@@ -1190,9 +1203,9 @@
 
       if (activeCategory === 'Highlights' && !activeTeam) {
         titleEl.textContent = 'Video Highlights • 16ª Giornata';
-        countEl.textContent = `${MATCHES.length} video`;
+        countEl.textContent = `${ARCHIVE_MATCHES.length} video`;
         grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4';
-        grid.innerHTML = MATCHES.map(m => `
+        grid.innerHTML = ARCHIVE_MATCHES.map(m => `
           <article onclick="openVideoModal('${m.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm card-glow transition flex flex-col">
             <div class="brand-gradient p-4 text-white flex items-center justify-between">
               <div>
@@ -1268,26 +1281,20 @@
 
     function renderResultsTicker() {
       const el = document.getElementById('results-ticker');
+      if (!el) return;
       el.innerHTML = MATCHES.map(m => `
-        <div onclick="openVideoModal('${m.id}')"
-          class="cursor-pointer shrink-0 w-48 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 hover:border-fuchsia-400/70 p-2.5 text-white transition group">
+        <div onclick="openVideoModal('${m.id}')" class="cursor-pointer shrink-0 w-52 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 hover:border-fuchsia-400/70 p-2.5 text-white transition group">
           <div class="flex items-center justify-between text-[10px] text-blue-200 mb-1.5">
-            <span class="font-bold uppercase tracking-wider text-fuchsia-300">Finale</span>
+            <span class="font-bold uppercase tracking-wider text-fuchsia-300">${m.score ? 'Finale' : m.status}</span>
             <span>${m.date}</span>
           </div>
           <div class="flex items-center justify-between text-xs font-semibold">
-            <span class="truncate">${m.home}</span>
-            <span class="font-display font-extrabold text-sm px-2 py-0.5 rounded bg-royalDeep/80 text-white ml-2">${m.score.split('-')[0]}</span>
-          </div>
-          <div class="flex items-center justify-between text-xs font-semibold mt-1">
-            <span class="truncate">${m.away}</span>
-            <span class="font-display font-extrabold text-sm px-2 py-0.5 rounded bg-royalDeep/80 text-white ml-2">${m.score.split('-')[1]}</span>
+            <span class="truncate">${m.home} - ${m.away}</span>
+            ${m.score ? `<span class="font-display font-extrabold text-sm px-2 py-0.5 rounded bg-royalDeep/80 text-white ml-2">${m.score}</span>` : ''}
           </div>
           <div class="mt-2 pt-1.5 border-t border-white/10 flex items-center justify-between">
             <span class="text-[10px] text-blue-200/80">${m.channel}</span>
-            <span class="px-2 py-0.5 rounded-md btn-video-gradient text-[10px] font-bold text-white shadow group-hover:scale-105 transition">
-              ▶ Video
-            </span>
+            <span class="px-2 py-0.5 rounded-md btn-video-gradient text-[10px] font-bold text-white shadow group-hover:scale-105 transition">▶ Video</span>
           </div>
         </div>
       `).join('');
@@ -1342,20 +1349,20 @@
     }
 
     function openVideoModal(matchId) {
-      const match = MATCHES.find(m => m.id === matchId) || MATCHES[0];
+      const match = [...MATCHES, ...ARCHIVE_MATCHES].find(m => m.id === matchId) || MATCHES[0];
       const modal = document.getElementById('video-modal');
-      document.getElementById('vm-meta').textContent = `${match.channel} • ${match.date} • Finale ${match.score}`;
+      document.getElementById('vm-meta').textContent = `${match.channel} • ${match.date} • ${match.score ? 'Finale ' + match.score : match.status}`;
       document.getElementById('vm-title').textContent = `${match.home} - ${match.away}`;
       document.getElementById('vm-desc').textContent = match.desc;
       document.getElementById('vm-yt-link').href = `https://www.youtube.com/watch?v=${match.ytId}`;
       document.getElementById('vm-iframe').src = `https://www.youtube.com/embed/${match.ytId}?autoplay=1&rel=0`;
 
       const switcher = document.getElementById('vm-switcher');
-      switcher.innerHTML = MATCHES.map(m => `
+      switcher.innerHTML = [...MATCHES, ...ARCHIVE_MATCHES].map(m => `
         <button type="button" onclick="openVideoModal('${m.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
           m.id === match.id ? 'bg-fuchsia-500 text-white' : 'bg-white/10 hover:bg-white/20 text-blue-100'
         }">
-          ${m.home} - ${m.away} (${m.score})
+          ${m.home} - ${m.away} (${m.score || m.status})
         </button>
       `).join('');
 
