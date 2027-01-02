@@ -224,24 +224,59 @@
   <!-- Contenuto Principale -->
   <main class="max-w-7xl mx-auto px-4 py-6">
     <!-- Hero + Flash -->
-    <section id="hero-section" class="mb-6">
-      <article onclick="openArticleModal(39)" class="cursor-pointer group relative rounded-2xl overflow-hidden shadow-md border border-slate-200/80 bg-royalDeep text-white">
-        <div class="p-5 sm:p-7 md:p-8 flex flex-col justify-end min-h-[220px] sm:min-h-[260px] bg-gradient-to-br from-blue-950 via-royalDeep to-violet-900">
-          <div class="flex flex-wrap items-center gap-2 mb-2.5">
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[11px] font-bold uppercase tracking-wider">Ultim'ora</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-blue-100 text-[11px] font-semibold">Atalanta • 15:25</span>
+    <section id="hero-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+      <!-- Primo Piano -->
+      <article class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm card-glow transition flex flex-col">
+        <div class="relative h-64 sm:h-80 brand-gradient p-6 flex flex-col justify-between overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 800 400" fill="none">
+            <rect x="40" y="30" width="720" height="340" stroke="white" stroke-width="2.5"/>
+            <line x1="400" y1="30" x2="400" y2="370" stroke="white" stroke-width="2.5"/>
+            <circle cx="400" cy="200" r="65" stroke="white" stroke-width="2.5"/>
+            <rect x="40" y="110" width="110" height="180" stroke="white" stroke-width="2.5"/>
+            <rect x="650" y="110" width="110" height="180" stroke="white" stroke-width="2.5"/>
+          </svg>
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-fuchsia-500 text-white shadow">
+              Mercato &amp; Serie A • Live
+            </span>
+            <button type="button" onclick="openVideoModal('atalanta-napoli')" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+              <span>▶</span> Guarda Highlights
+            </button>
           </div>
-          <h2 class="font-display font-extrabold text-xl sm:text-2xl md:text-3xl leading-tight max-w-3xl group-hover:text-fuchsia-200 transition">
-            Atalanta, Sarri: "Carnesecchi dalla prossima settimana in gruppo"
-          </h2>
-          <p class="mt-2 text-xs sm:text-sm text-blue-100/90 max-w-2xl leading-relaxed">
-            Il tecnico aggiorna sull'infermeria verso Udinese-Atalanta: Hien ancora fermo dopo sei mesi di stop.
-          </p>
-          <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-fuchsia-300 group-hover:text-white transition">
-            Leggi l'articolo completo <span aria-hidden="true">→</span>
+          <div class="relative z-10">
+            <h2 onclick="openArticleModal(24)" class="cursor-pointer font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight hover:text-fuchsia-200 transition">
+              De Bruyne verso il PSV (4M + bonus), Parma su Zanotti e Amorim carica il Milan
+            </h2>
+            <p class="text-blue-100 text-sm sm:text-base mt-2.5 max-w-2xl">
+              Aggiornamenti del 1° gennaio 2027: doppio colpo emiliano con Zwarts e Zanotti, giallo Robinio Vaz e Roma su Garnacho.
+            </p>
+          </div>
+        </div>
+        <div class="p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-slate-50 to-indigo-50/60 border-t border-slate-100">
+          <div class="flex items-center gap-3 text-xs text-slate-600 font-medium">
+            <span>Di Redazione Highlights e Notizie</span>
+            <span>•</span>
+            <span>Aggiornato 1 gen 2027</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="openArticleModal(24)" class="px-4 py-1.5 rounded-lg bg-royal text-white text-xs font-semibold hover:bg-royalBright transition">
+              Leggi l'articolo
+            </button>
+            <button type="button" onclick="openVideoModal('sassuolo-parma')" class="px-4 py-1.5 rounded-lg btn-video-gradient text-white text-xs font-semibold transition">
+              ▶ Video Sassuolo-Parma
+            </button>
           </div>
         </div>
       </article>
+
+      <!-- Colonna Ultime Notizie Flash -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+        <div class="brand-gradient-soft px-4 py-3 flex items-center justify-between text-white">
+          <h3 class="font-display font-bold text-sm uppercase tracking-wider">Ultime Notizie • Flash</h3>
+          <span class="text-[11px] font-bold bg-white/20 px-2 py-0.5 rounded-full">LIVE</span>
+        </div>
+        <div id="flash-news-list" class="divide-y divide-slate-100 flex-1 overflow-y-auto max-h-[370px]"></div>
+      </aside>
     </section>
 
     <!-- Sezione Dinamica Filtrata dai Tasti in Alto o dalla Barra di Ricerca -->
