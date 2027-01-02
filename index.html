@@ -839,7 +839,31 @@
           }
         ]
       },
-      ...FULL_ROUND_17.filter(item => !['Cagliari - Genoa', 'Torino - Venezia', 'Fiorentina - Lazio'].includes(item.match)).map(item => {
+      {
+        match: 'Roma - Frosinone',
+        slot: 'Sab 2 gen • 18:00 CET',
+        teams: [
+          {
+            name: 'Roma',
+            formation: '3-4-2-1',
+            coach: 'Gian Piero Gasperini',
+            xi: 'Svilar; Ghilardi, Ndicka, Balerdi; Rensch, Cristante, de Roon, Wesley; Soulé, Pisilli; Malen.',
+            primary: '#8A1538',
+            secondary: '#F5B800',
+            abbr: 'ROM'
+          },
+          {
+            name: 'Frosinone',
+            formation: '4-2-3-1',
+            coach: '—',
+            xi: 'Palmisani; Tchato, Calvani, Cittadini, Bracaglia; Masini, Calò; Ghedjemis, Schmid, Zerbin; [11° da confermare].',
+            primary: '#0055A4',
+            secondary: '#FFE600',
+            abbr: 'FRO'
+          }
+        ]
+      },
+      ...FULL_ROUND_17.filter(item => !['Cagliari - Genoa', 'Torino - Venezia', 'Fiorentina - Lazio', 'Roma - Frosinone'].includes(item.match)).map(item => {
         const names = item.match.split(' - ');
         return {
           match: item.match,
