@@ -787,6 +787,30 @@
         ]
       },
       {
+        match: 'Torino - Venezia',
+        slot: 'Sab 2 gen • 15:00 CET',
+        teams: [
+          {
+            name: 'Torino',
+            formation: '3-5-2',
+            coach: '—',
+            xi: 'Perri; Comuzzo, Coco, Gineitis; Patterson, Casadei, Ilkhan, Bragança, Cacciamani; Adams, Pellegri.',
+            primary: '#7A1C1C',
+            secondary: '#FFFFFF',
+            abbr: 'TOR'
+          },
+          {
+            name: 'Venezia',
+            formation: '3-5-2',
+            coach: '—',
+            xi: 'Stankovic; Halhal, Moreno, Bella Kotchap; Hainaut, Basic, Dagasso, Perez, Mazzocchi; Yeboah, Adams.',
+            primary: '#0A5C36',
+            secondary: '#F26522',
+            abbr: 'VEN'
+          }
+        ]
+      },
+      {
         match: 'Fiorentina - Lazio',
         slot: 'Sab 2 gen • 15:00',
         teams: [
@@ -810,7 +834,7 @@
           }
         ]
       },
-      ...FULL_ROUND_17.filter(item => item.match !== 'Cagliari - Genoa' && item.match !== 'Fiorentina - Lazio').map(item => {
+      ...FULL_ROUND_17.filter(item => !['Cagliari - Genoa', 'Torino - Venezia', 'Fiorentina - Lazio'].includes(item.match)).map(item => {
         const names = item.match.split(' - ');
         return {
           match: item.match,
